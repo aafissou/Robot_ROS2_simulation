@@ -1,0 +1,20 @@
+# colcon
+build/
+install/
+log/
+
+# Python
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+
+# Enregistrements
+*.bag
+rosbag2_*/
+media/*.mp4
+!media/.gitkeep
+
+# IDE
+.vscode/
+.idea/

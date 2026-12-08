@@ -15,6 +15,7 @@ Utile pour régler les paramètres et visualiser l'algorithme rapidement.
 import argparse
 import math
 import os
+import signal
 import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'src', 'robot_sim'))
@@ -193,7 +194,9 @@ def animate(frames, goal, save=None, step=2):
         label.get_bbox_patch().set_edgecolor(STATE_COLORS[state])
         return rays, path, body, heading, label
 
-    anim = FuncAnimation(fig, update, frames=len(sel), interval=60, blit=False)
+    # repeat=False : l'animation s'arrête sur la position finale.
+    anim = FuncAnimation(fig, update, frames=len(sel), interval=60, blit=False,
+                         repeat=False)
     if save:
         os.makedirs(os.path.dirname(save) or '.', exist_ok=True)
         anim.save(save, writer='pillow', fps=15, dpi=80)
@@ -202,6 +205,15 @@ def animate(frames, goal, save=None, step=2):
                     facecolor=fig.get_facecolor())
         print(f'enregistré : {save}')
     else:
+        # Ctrl+C dans le terminal ferme la fenêtre proprement (sans trace
+        # d'erreur) ; la touche q ou la croix fonctionnent aussi.
+        signal.signal(signal.SIGINT, lambda *_: plt.close('all'))
+        # Petit minuteur pour que Tk rende la main à Python et voie Ctrl+C,
+        # même une fois l'animation terminée.
+        keepalive = fig.canvas.new_timer(interval=200)
+        keepalive.add_callback(lambda: None)
+        keepalive.start()
+        print('Fermez la fenêtre (q) ou Ctrl+C pour quitter.')
         plt.show()
 
 

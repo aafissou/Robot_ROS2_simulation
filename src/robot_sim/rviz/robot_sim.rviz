@@ -1,0 +1,81 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+  - Class: rviz_common/Views
+    Name: Views
+Visualization Manager:
+  Class: ""
+  Global Options:
+    Background Color: 30; 32; 40
+    Fixed Frame: odom
+    Frame Rate: 30
+  Displays:
+    - Class: rviz_default_plugins/Grid
+      Name: Grid
+      Enabled: true
+      Cell Size: 0.5
+      Plane Cell Count: 20
+      Color: 90; 90; 100
+      Reference Frame: odom
+    - Class: rviz_default_plugins/RobotModel
+      Name: Robot
+      Enabled: true
+      Description Source: Topic
+      Description Topic:
+        Value: /robot_description
+    - Class: rviz_default_plugins/TF
+      Name: TF
+      Enabled: false
+    - Class: rviz_default_plugins/LaserScan
+      Name: Lidar
+      Enabled: true
+      Topic:
+        Value: /scan
+        Reliability Policy: Best Effort
+      Size (m): 0.04
+      Style: Flat Squares
+      Color Transformer: FlatColor
+      Color: 255; 60; 60
+    - Class: rviz_default_plugins/PointStamped
+      Name: Obstacle le plus proche
+      Enabled: true
+      Topic:
+        Value: /nearest_obstacle
+      Radius: 0.08
+      Color: 255; 200; 0
+      History Length: 1
+    - Class: rviz_default_plugins/Path
+      Name: Trajectoire
+      Enabled: true
+      Topic:
+        Value: /trajectory
+      Color: 80; 200; 255
+      Line Style: Billboards
+      Line Width: 0.03
+    - Class: rviz_default_plugins/MarkerArray
+      Name: Cible et état
+      Enabled: true
+      Topic:
+        Value: /goal_markers
+    - Class: rviz_default_plugins/Odometry
+      Name: Odométrie
+      Enabled: false
+      Topic:
+        Value: /odom
+  Tools:
+    - Class: rviz_default_plugins/MoveCamera
+    - Class: rviz_default_plugins/Select
+    - Class: rviz_default_plugins/SetGoal
+      Topic:
+        Value: /goal_pose
+  Views:
+    Current:
+      Class: rviz_default_plugins/TopDownOrtho
+      Name: Vue de dessus
+      X: 2.25
+      Y: 0
+      Scale: 80
+      Angle: 0
+Window Geometry:
+  Width: 1280
+  Height: 800

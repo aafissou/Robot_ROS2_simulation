@@ -1,0 +1,33 @@
+# Paramètres des nœuds (chargés par demo.launch.py).
+lidar_monitor:
+  ros__parameters:
+    warn_distance: 0.5
+
+obstacle_avoider:
+  ros__parameters:
+    safe_distance: 0.7
+    stop_distance: 0.35
+    linear_speed: 0.25
+    angular_speed: 0.8
+    front_half_angle: 0.8
+
+goal_follower:
+  ros__parameters:
+    goal_x: 5.0
+    goal_y: 0.0
+    goal_tolerance: 0.15
+    k_linear: 0.5
+    k_angular: 1.5
+    max_linear_speed: 0.3
+    max_angular_speed: 1.0
+    safe_distance: 0.7
+    stop_distance: 0.35
+    front_half_angle: 0.8
+    escape_time: 1.5
+    control_rate: 10.0
+    odom_frame: odom
+
+trajectory_recorder:
+  ros__parameters:
+    min_step: 0.05
+    max_points: 5000

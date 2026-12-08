@@ -18,3 +18,4 @@ media/*.mp4
 # IDE
 .vscode/
 .idea/
+.venv/
